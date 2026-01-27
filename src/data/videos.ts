@@ -1,13 +1,30 @@
-export type VideoItem = {
+export type ResultVideo = {
   id: string;
   title: string;
-  // nanti bisa YouTube embed URL / MP4 URL
-  embedUrl?: string;
-  posterUrl?: string; // thumbnail
+  label: string;
+  mp4: string;
+  poster?: string; // optional, boleh kosong dulu
+  igUrl?: string;  // optional, kalau mau link ke IG
 };
 
-export const VIDEOS: VideoItem[] = [
-  { id: "v1", title: "Proses pemasangan", posterUrl: "/placeholders/video-1.webp" },
-  { id: "v2", title: "Quality check", posterUrl: "/placeholders/video-2.webp" },
-  { id: "v3", title: "Hasil akhir", posterUrl: "/placeholders/video-3.webp" },
+export const VIDEOS: ResultVideo[] = [
+  {
+    id: "v1",
+    title: "Proses Pemasangan Kaca Depan",
+    label: "Workshop",
+    mp4: "/videos/videos_1.mp4",
+    igUrl:"https://www.instagram.com/reel/DQJvhZjEZY3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+  },
+  {
+    id: "v2",
+    title: "Quality Check Setelah Pemasangan",
+    label: "Quality Check",
+    mp4: "/videos/videos_1.mp4",
+  },
+  {
+    id: "v3",
+    title: "Hasil Akhir (Rapi & Aman)",
+    label: "Finished",
+    mp4: "/videos/videos_1.mp4",
+  },
 ];

@@ -1,53 +1,82 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef } from "react";
 import { VIDEOS } from "@/data/videos";
 
 export default function ResultsVideos() {
+  const refs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    const videos = refs.current.filter(Boolean) as HTMLVideoElement[];
+    if (!videos.length) return;
+
+    // Play/Pause otomatis saat terlihat (biar hemat & cepat)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target as HTMLVideoElement;
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { threshold: [0, 0.4, 1] }
+    );
+
+    videos.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section className="bg-black text-white py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Hasil Pemasangan Sentra Autoglass
+    <section className="bg-black text-white py-16" id="results">
+      <div className="mx-auto max-w-6xl px-4">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+          Hasil Kerja Sentra (Video Singkat)
         </h2>
 
-        <p className="text-gray-300 mb-10 max-w-2xl">
-          Cuplikan proses kerja dan hasil akhir pemasangan kaca depan,
-          baik di workshop maupun home service.
+        <p className="mt-2 text-sm md:text-base text-white/75 max-w-2xl">
+          Video diputar otomatis saat terlihat untuk menjaga performa. Cocok untuk
+          landing page Google Ads (cepat & ringan).
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {VIDEOS.map((video) => (
-            <a
-              key={video.id}
-              href={video.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative block overflow-hidden rounded-xl bg-gray-900"
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {VIDEOS.map((x, idx) => (
+            <div
+              key={x.id}
+              className="overflow-hidden rounded-2xl bg-white/5 border border-white/10"
             >
-              <Image
-                src={video.thumbnail}
-                alt={video.title}
-                width={400}
-                height={250}
-                className="w-full h-[220px] object-cover transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
+              <div className="relative">
+                <video
+                  ref={(el) => {
+                    refs.current[idx] = el;
+                  }}
+                  className="h-[360px] w-full object-cover"
+                  src={x.mp4}
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                />
 
-              {/* overlay */}
-              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center">
-                  ▶
+                <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white">
+                  {x.label}
                 </div>
               </div>
 
               <div className="p-4">
-                <p className="text-sm text-gray-300">{video.label}</p>
-                <h3 className="font-semibold text-white">
-                  {video.title}
-                </h3>
+                <div className="text-sm font-semibold">{x.title}</div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
+
+        <p className="mt-4 text-xs text-white/60">
+          Tips: nanti kalau sudah ada 3 video berbeda, tinggal ganti field mp4 di
+          data/videos.ts.
+        </p>
       </div>
     </section>
   );
