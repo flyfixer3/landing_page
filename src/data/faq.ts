@@ -1,30 +1,30 @@
 export const FAQ_ITEMS = [
   {
-    q: "Berapa lama pemasangan kaca depan?",
-    a: "Umumnya 60–120 menit tergantung tipe kendaraan.",
+    q: "How long does windshield installation take?",
+    a: "Typically 60-120 minutes depending on the vehicle type and complexity.",
   },
   {
-    q: "Apakah bisa home service?",
-    a: "Bisa. Tim kami akan informasikan area coverage & jadwal yang tersedia.",
+    q: "Is home service available?",
+    a: "Yes. Our team will inform you about area coverage and available schedules.",
   },
   {
-    q: "Garansi kebocoran mencakup apa saja?",
-    a: "Garansi berlaku selama kebocoran disebabkan proses pemasangan.",
+    q: "What does the leak warranty cover?",
+    a: "The warranty covers leaks caused by the installation process for up to 3 years.",
   },
   {
-    q: "Apakah pemasangan aman untuk mobil dengan sensor?",
-    a: "Bisa. Kami cek kebutuhan kaca sesuai tipe kendaraan.",
+    q: "Is installation safe for vehicles with sensors?",
+    a: "Yes. We check and accommodate glass requirements based on your vehicle type.",
   },
   {
-    q: "Kaca yang dipakai original atau aftermarket?",
-    a: "Kami bantu rekomendasikan sesuai kebutuhan dan ketersediaan.",
+    q: "Do you use original or aftermarket glass?",
+    a: "We help recommend options based on your needs, budget, and availability.",
   },
   {
-    q: "Bisa pasang hari ini?",
-    a: "Tergantung stok & antrian. Chat WhatsApp untuk cek jadwal tercepat.",
+    q: "Can I get same-day installation?",
+    a: "Depending on stock and queue. Chat via WhatsApp to check the fastest available schedule.",
   },
   {
-    q: "Apakah home service aman untuk pemasangan kaca depan?",
-    a: "Ya. Proses home service mengikuti standar kerja yang sama dengan pemasangan di workshop.",
+    q: "Is home service safe for windshield installation?",
+    a: "Yes. Home service follows the same work standards as workshop installation.",
   },
 ] as const;

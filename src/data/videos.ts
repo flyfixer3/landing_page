@@ -3,28 +3,46 @@ export type ResultVideo = {
   title: string;
   label: string;
   mp4: string;
-  poster?: string; // optional, boleh kosong dulu
-  igUrl?: string;  // optional, kalau mau link ke IG
+  poster?: string;
+  igUrl?: string;
 };
 
 export const VIDEOS: ResultVideo[] = [
   {
     id: "v1",
-    title: "Proses Pemasangan Kaca Depan",
-    label: "Workshop",
+    title: "Glass Removal Process",
+    label: "Step 1",
     mp4: "/videos/videos_1.mp4",
-    igUrl:"https://www.instagram.com/reel/DQJvhZjEZY3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    igUrl: "https://www.instagram.com/reel/DQJvhZjEZY3/"
   },
   {
     id: "v2",
-    title: "Quality Check Setelah Pemasangan",
-    label: "Quality Check",
+    title: "Surface Preparation",
+    label: "Step 2",
     mp4: "/videos/videos_1.mp4",
   },
   {
     id: "v3",
-    title: "Hasil Akhir (Rapi & Aman)",
-    label: "Finished",
+    title: "Sealant Application",
+    label: "Step 3",
+    mp4: "/videos/videos_1.mp4",
+  },
+  {
+    id: "v4",
+    title: "Glass Installation",
+    label: "Step 4",
+    mp4: "/videos/videos_1.mp4",
+  },
+  {
+    id: "v5",
+    title: "Quality Check",
+    label: "Step 5",
+    mp4: "/videos/videos_1.mp4",
+  },
+  {
+    id: "v6",
+    title: "Final Result",
+    label: "Complete",
     mp4: "/videos/videos_1.mp4",
   },
 ];

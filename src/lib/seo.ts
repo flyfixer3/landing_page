@@ -3,5 +3,5 @@ export const SITE = {
   url: "https://sentraautoglass.com",
   phone: "6281281161200",
   description:
-    "Ganti kaca depan mobil dengan standar kerja jelas. Workshop & Home Service di Tangerang, Bekasi, dan Surabaya. Garansi kebocoran hingga 3 tahun.",
+    "Professional windshield installation with clear work standards. Workshop & Home Service in Tangerang, Bekasi, and Surabaya. Up to 3 years leak warranty.",
 };
