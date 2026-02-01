@@ -1,27 +1,59 @@
+import { CheckCircle2, Wrench, Home, ClipboardCheck } from "lucide-react";
+
+const benefits = [
+  {
+    icon: CheckCircle2,
+    title: "Clear Work Standards",
+    desc: "Installation process follows consistent SOPs, whether at workshop or home service.",
+  },
+  {
+    icon: Wrench,
+    title: "Workshop & Home Service",
+    desc: "Visit our workshop or our technicians come to your location.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Quality Checked",
+    desc: "Inspected before and after installation for comfortable, safe results.",
+  },
+  {
+    icon: Home,
+    title: "Real Workshop, Real Team",
+    desc: "Established workshops with experienced technicians you can trust.",
+  },
+];
+
 export default function Benefits() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14" id="garansi">
-      <h2 className="text-2xl font-bold tracking-tight">Standar Kerja Sentra</h2>
-      <p className="mt-2 text-sm text-slate-600">Ringkas, jelas, dan konsisten.</p>
+    <section className="bg-muted py-20" id="garansi">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="text-center">
+          <span className="text-xs font-medium uppercase tracking-wider text-primary">
+            Why Choose Us
+          </span>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            Our Work Standards
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground">
+            Simple goal: clean, safe, and comfortable results.
+          </p>
+        </div>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <Card title="Standar kerja jelas" desc="Proses pemasangan mengikuti SOP yang konsisten, baik di workshop maupun home service." />
-        <Card title="Fleksibel: workshop & home service" desc="Datang ke workshop atau teknisi kami yang datang ke lokasi Anda." />
-        <Card title="Rapi & aman digunakan" desc="Dicek sebelum & sesudah pemasangan untuk hasil yang nyaman." />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {benefits.map((item) => (
+            <div
+              key={item.title}
+              className="border border-border bg-background p-6 transition-colors hover:border-primary/30"
+            >
+              <div className="flex h-10 w-10 items-center justify-center bg-primary/10">
+                <item.icon className="h-5 w-5 text-primary" strokeWidth={1.5} />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
-
-      <p className="mt-6 text-sm text-slate-600">
-        Tujuan kami sederhana: hasil rapi, aman, dan nyaman saat digunakan.
-      </p>
     </section>
-  );
-}
-
-function Card({ title, desc }: { title: string; desc: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="text-base font-semibold">{title}</div>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
-    </div>
   );
 }
