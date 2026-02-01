@@ -19,30 +19,48 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-sm"
+          ? "bg-background/95 backdrop-blur-md border-b border-border"
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-        <Link href="/" className={`text-sm font-medium ${isScrolled ? "text-foreground" : "text-white"}`}>
-          Sentra Autoglass
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <Link href="/" className="text-lg font-bold tracking-tight text-foreground">
+          <span className={isScrolled ? "text-foreground" : "text-white"}>
+            Sentra Autoglass
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm md:flex">
+        <nav className="hidden items-center gap-8 text-sm md:flex">
+          <a
+            href="#process"
+            className={`font-medium transition-colors hover:text-primary ${
+              isScrolled ? "text-muted-foreground" : "text-white/80 hover:text-white"
+            }`}
+          >
+            Process
+          </a>
+          <a
+            href="#gallery"
+            className={`font-medium transition-colors hover:text-primary ${
+              isScrolled ? "text-muted-foreground" : "text-white/80 hover:text-white"
+            }`}
+          >
+            Gallery
+          </a>
           <a
             href="#lokasi"
-            className={`transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/70 hover:text-white"
+            className={`font-medium transition-colors hover:text-primary ${
+              isScrolled ? "text-muted-foreground" : "text-white/80 hover:text-white"
             }`}
           >
             Locations
           </a>
           <a
             href="#faq"
-            className={`transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/70 hover:text-white"
+            className={`font-medium transition-colors hover:text-primary ${
+              isScrolled ? "text-muted-foreground" : "text-white/80 hover:text-white"
             }`}
           >
             FAQ
@@ -51,9 +69,7 @@ export default function Header() {
 
         <a
           href={waUrl}
-          className={`text-sm transition-colors ${
-            isScrolled ? "text-foreground underline underline-offset-4" : "text-white underline underline-offset-4"
-          }`}
+          className="bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           WhatsApp
         </a>
