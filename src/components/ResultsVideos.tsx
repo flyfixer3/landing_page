@@ -39,38 +39,35 @@ export default function ResultsVideos() {
   };
 
   return (
-    <section className="bg-secondary py-20" id="process">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="flex items-end justify-between">
+    <section className="bg-secondary py-16 md:py-20" id="process">
+      <div className="mx-auto max-w-5xl px-5">
+        <div className="flex items-end justify-between gap-6">
           <div>
-            <span className="text-xs font-medium uppercase tracking-wider text-primary">
-              Our Process
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-secondary-foreground md:text-3xl text-balance">
-              Real Installation Process at Sentra Autoglass
+            <h2 className="text-xl font-semibold text-secondary-foreground md:text-2xl">
+              How we work
             </h2>
-            <p className="mt-3 max-w-xl text-base text-secondary-foreground/70">
-              Watch our technicians at work. Every video shows real installations from our workshops.
+            <p className="mt-2 max-w-md text-sm text-secondary-foreground/60">
+              Real footage from our workshops. No stock videos.
             </p>
           </div>
 
           <div className="hidden gap-2 md:flex">
             <button
               onClick={() => scroll("left")}
-              className="flex h-10 w-10 items-center justify-center border border-secondary-foreground/20 bg-secondary-foreground/5 text-secondary-foreground transition-colors hover:bg-secondary-foreground/10"
+              className="flex h-9 w-9 items-center justify-center text-secondary-foreground/50 transition-colors hover:text-secondary-foreground"
               aria-label="Scroll left"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button
               onClick={() => scroll("right")}
-              className="flex h-10 w-10 items-center justify-center border border-secondary-foreground/20 bg-secondary-foreground/5 text-secondary-foreground transition-colors hover:bg-secondary-foreground/10"
+              className="flex h-9 w-9 items-center justify-center text-secondary-foreground/50 transition-colors hover:text-secondary-foreground"
               aria-label="Scroll right"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </div>
@@ -78,12 +75,12 @@ export default function ResultsVideos() {
 
         <div
           ref={scrollRef}
-          className="mt-8 flex gap-4 overflow-x-auto pb-4 hide-scrollbar snap-x snap-mandatory"
+          className="mt-8 flex gap-3 overflow-x-auto pb-4 hide-scrollbar snap-x snap-mandatory"
         >
           {VIDEOS.map((x, idx) => (
             <div
               key={x.id}
-              className="flex-shrink-0 w-[280px] md:w-[300px] snap-start overflow-hidden border border-secondary-foreground/10 bg-secondary-foreground/5"
+              className="flex-shrink-0 w-[240px] md:w-[260px] snap-start overflow-hidden bg-secondary-foreground/5"
             >
               <div className="relative aspect-[9/16]">
                 <video
@@ -97,12 +94,9 @@ export default function ResultsVideos() {
                   playsInline
                   preload="none"
                 />
-                <div className="absolute bottom-3 left-3 bg-black/70 px-3 py-1 text-xs font-medium text-white">
-                  {x.label}
-                </div>
               </div>
-              <div className="p-4">
-                <p className="text-sm font-semibold text-secondary-foreground">{x.title}</p>
+              <div className="p-3">
+                <p className="text-xs text-secondary-foreground/70">{x.title}</p>
               </div>
             </div>
           ))}

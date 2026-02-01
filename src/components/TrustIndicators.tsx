@@ -1,39 +1,26 @@
-import { Building2, Car, Shield, Award } from "lucide-react";
-
 const indicators = [
   {
-    icon: Building2,
     value: "3",
-    label: "Active Workshops",
+    label: "workshops",
   },
   {
-    icon: Car,
     value: "1000+",
-    label: "Cars Installed",
+    label: "cars serviced",
   },
   {
-    icon: Award,
-    value: "Premium",
-    label: "& Daily Cars",
-  },
-  {
-    icon: Shield,
-    value: "3 Years",
-    label: "Leak Warranty",
+    value: "3 years",
+    label: "warranty",
   },
 ];
 
 export default function TrustIndicators() {
   return (
-    <section className="border-y border-border bg-background py-12">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+    <section className="bg-background py-10 md:py-14">
+      <div className="mx-auto max-w-5xl px-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 md:justify-between">
           {indicators.map((item) => (
             <div key={item.label} className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center bg-muted">
-                <item.icon className="h-6 w-6 text-primary" strokeWidth={1.5} />
-              </div>
-              <p className="mt-4 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              <p className="text-2xl font-semibold text-foreground">
                 {item.value}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{item.label}</p>

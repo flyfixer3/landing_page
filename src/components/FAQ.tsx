@@ -17,41 +17,26 @@ export default function FAQ() {
   };
 
   return (
-    <section className="bg-background py-20" id="faq">
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="text-center">
-          <span className="text-xs font-medium uppercase tracking-wider text-primary">
-            FAQ
-          </span>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-            Frequently Asked Questions
-          </h2>
-        </div>
+    <section className="bg-muted py-16 md:py-20" id="faq">
+      <div className="mx-auto max-w-2xl px-5">
+        <h2 className="text-xl font-semibold text-foreground md:text-2xl">
+          Common questions
+        </h2>
 
-        <div className="mt-10 space-y-4">
+        <div className="mt-10 space-y-8">
           {FAQ_ITEMS.map((x) => (
-            <details
-              key={x.q}
-              className="group border border-border bg-background p-5 [&_summary::-webkit-details-marker]:hidden"
-            >
-              <summary className="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-foreground">
-                {x.q}
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center border border-border transition-transform group-open:rotate-45">
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v12m6-6H6" />
-                  </svg>
-                </span>
-              </summary>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{x.a}</p>
-            </details>
+            <div key={x.q}>
+              <h3 className="text-sm font-medium text-foreground">{x.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{x.a}</p>
+            </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-12">
           <p className="text-sm text-muted-foreground">
-            Still have questions?{" "}
-            <a className="font-semibold text-primary hover:underline" href={waUrl}>
-              Chat with us on WhatsApp
+            Have other questions?{" "}
+            <a className="underline underline-offset-4 hover:text-foreground" href={waUrl}>
+              Ask on WhatsApp
             </a>
           </p>
         </div>
